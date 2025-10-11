@@ -1,5 +1,5 @@
 const express = require("express");
-const Task = require("../models/Task");
+const Task = require("./Task");
 const jwt = require("jsonwebtoken");
 
 const router = express.Router();
@@ -49,3 +49,4 @@ router.delete("/:id", authMiddleware, async (req, res) => {
 });
 
 module.exports = router;
+
