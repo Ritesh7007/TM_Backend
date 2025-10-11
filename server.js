@@ -10,8 +10,8 @@ app.use(express.json());
 app.use(cors());
 
 // Routes
-const authRoutes = require("./routes/auth");
-const taskRoutes = require("./routes/tasks");
+const authRoutes = require("./auth");
+const taskRoutes = require("./tasks");
 
 app.use("/auth", authRoutes);
 app.use("/tasks", taskRoutes);
@@ -26,3 +26,4 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.error(" MongoDB connection error:", err));
 
 app.listen(3000, () => console.log(" Server running on port 3000"));
+
