@@ -16,7 +16,7 @@ router.post("/signup", async (req, res) => {
     if (user) return res.status(400).json({ message: "User already exists" });
 
     const hashed = await bcrypt.hash(password, 10);
-    user = new User({ name, email, password: hashed }); // <-- added name
+    user = new User({ name, email, password }); // <-- added name
     await user.save();
 
     res.status(201).json({ message: "Signup successful" });
@@ -55,3 +55,4 @@ router.post("/login", async (req, res) => {
 });
 
 module.exports = router;
+
